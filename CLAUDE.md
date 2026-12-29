@@ -7,7 +7,8 @@ Plain HTML, CSS and JavaScript with no build step. Keep it that way unless asked
 - `site/app.js` all logic, inside one block scope
 - `site/style.css` theme and layout
 - `dev/mock.js` made-up SentX responses; `dev/server.mjs` adds it locally only
-- `test/smoke.mjs` browser test. Run `npm test` after changes.
+- `test/smoke.mjs` browser test, at two widths and with reduced motion. Run `npm test` after changes.
+- `.claude/`, `.mcp.json` Motion's skills and documentation server, added by `npx motion-ai`. Not part of the page.
 
 ## Where it runs
 The live page is a claude.ai artifact: https://claude.ai/artifact/N1gckdFTUPpg3cVK2MX1Cr
@@ -18,10 +19,14 @@ The live page is a claude.ai artifact: https://claude.ai/artifact/N1gckdFTUPpg3c
 
 ## app.js, in order
 1. Helpers and statistics: `five` (quartiles leave out the middle value, TI-84 method), `ciMed` (binomial interval for a median), `ciMean`, `watch` (suspicious trading)
-2. Motion animations: `move`, `pop`, `count`. `fresh(key, signature)` stops data refreshes replaying them.
+2. Motion animations. The published page loads Motion from the CDN; the dev server uses `node_modules`. Keep both on the same version.
+   - `move`, `pop`, `rise`, `grow`, `spread`, `dots`, `count`, `words` do the moving. All do nothing when Motion is missing or reduced motion is on.
+   - `fresh(key, signature)` stops data refreshes replaying them. `onSee` and `chart` wait until something scrolls into view.
+   - `patch(box, [[key, html]])` updates a list in place so items glide, and `put(el, html)` writes only when changed. Use them rather than `innerHTML` for anything animated, or a refresh cuts the animation off.
+   - Hover effects use CSS `translate` and `scale`, because Motion owns `transform`.
 3. `call(tool, args, {pri, ttl, alive})`: queue of two at a time, because SentX refuses more, with retries and a cache
 4. `valuer`: estimated value and best-buy score. The method is also described in `index.html`; change both together.
-5. Home, project page (`D` data, `F` filters), period comparison (`CMP`), trait page (`T`, `TS`), then routing
+5. Home (`drawTick` is the recent sales strip), project page (`D` data, `F` filters, `drawG` the At a glance answers), period comparison (`CMP`), trait page (`T`, `TS`), then routing and search suggestions. The Help words are in `index.html`.
 
 Routes: `#home`, `#c-0-0-TOKEN`, `#t-0-0-TOKEN-TRAITHASH`. Only letters, digits and hyphens survive in artifact links.
 
