@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Hedera NFT pulse</title>
+<meta name="claude:search" content="Live statistics for NFT collections on the Hedera network, using SentX marketplace data. Shows the 20 most traded projects of the last week, ranks the best-value listings, and opens each project to filterable sales, five-number summaries, trait floors, an explorer of every NFT, trait pages with a time slider and box plots, confidence intervals, suspicious trading checks, holders and offers. Dark cyberpunk market dashboard and NFT analytics tracker.">
+<meta name="theme-color" content="#0a0c12">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top"><a class="logo" href="#home">Hedera NFT pulse</a>
+<form id="find"><input id="q" type="search" placeholder="Any project or token id" aria-label="Find a project" autocomplete="off"><button>Find</button></form>
+<button id="refresh" class="ghost">Refresh</button></header>
+<div id="note" role="status" hidden></div>
+<main id="home">
+ <section class="band blue"><div class="wrap hero"><div>
+   <h1 id="headline">Loading this week’s trading</h1>
+   <div class="figs" id="figs"></div>
+   <p class="small" id="stamp"></p></div>
+   <figure><div id="mosaic" aria-label="Share of seven-day volume by project"></div><figcaption class="small">Tile area is each project’s share of the top 20’s seven-day volume. Pick one to open it.</figcaption></figure>
+ </div></section>
+ <section class="band yellow"><div class="wrap" id="top1"></div></section>
+ <section class="band"><div class="wrap">
+   <div class="head"><h2>The 20 most popular projects this week</h2>
+   <label>Rank by <select id="rank"><option value="vol">HBAR volume</option><option value="sales">Number of sales</option><option value="grow">Volume growth</option><option value="fl">Floor change</option><option value="own">Owners</option></select></label></div>
+   <div id="board"></div>
+   <p class="small">SentX’s 25 highest-volume collections over seven days, cut to 20 by your chosen ranking. Volume here includes mints as well as resales. Bars at the right show daily volume for the last 14 days.</p>
+ </div></section>
+ <section class="band pink"><div class="wrap">
+   <div class="head"><h2>Best buys listed right now</h2><span id="scan" class="pill"></span></div>
+   <div class="filters" id="dealf">
+     <label>Most I’ll pay (HBAR) <input id="budget" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
+     <label>Show <select id="dkind"><option value="all">All good buys</option><option value="rare">Rare pieces only</option><option value="sure">Well-traded only (30+ sales)</option></select></label></div>
+   <div id="deals"></div></div></section>
+ <section class="band teal"><div class="wrap how"><h2>How a best buy is picked</h2>
+  <div class="cols"><div><h3>1. What it’s worth</h3><p>The median of the project’s last 50 sales, at most 30 days old. If its rarest pieces have at least four recent sales, rare listings are valued at what those pieces actually fetched compared with the median, up to 3×. With no such sales, no rarity bonus is added.</p></div>
+  <div><h3>2. How far below that it’s listed</h3><p>60 of 100 points. A listing 40% or more under its estimated value gets all of them.</p></div>
+  <div><h3>3. How easily you could sell</h3><p>20 points for weekly sales, full marks at 30 or more. 20 points for how much of the price the highest collection offer would cover.</p></div>
+  <div><h3>4. What pulls it down</h3><p>Fewer than 12 recent sales cuts the score by 30%. A floor down more than 10% this week cuts it by 20%, and so do frequent unusual trading patterns. Projects with fewer than five recent sales aren’t scored.</p></div></div>
+  <p class="small">A high score means cheap against recent sales, not a prediction. Thin markets can be moved by a few wallets, and this is not financial advice. Creator royalties and SentX’s 2% fee come out of what you receive when you resell.</p></div></section>
+</main>
+<main id="detail" hidden></main>
+<main id="trait" hidden></main>
+<footer class="band ink"><div class="wrap">Data from <a href="https://sentx.io">SentX</a>. All prices in HBAR; sales and listings priced in other tokens are left out. Read-only: buying happens on SentX.</div></footer>
+<dialog id="nft" aria-label="NFT details"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js"></script>
+<script src="app.js"></script>
+</body></html>
