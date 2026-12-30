@@ -20,20 +20,21 @@
    <figure><div id="mosaic" aria-label="Share of seven-day volume by project"></div><figcaption class="small">Tile area is each project’s share of the top 20’s seven-day volume. Pick one to open it.</figcaption></figure>
  </div></section>
  <section id="tick" aria-label="Recent sales" hidden><button id="hold" class="ghost" aria-label="Pause the recent sales strip">Pause</button><div class="belt"><div id="run"></div></div></section>
- <section class="band yellow"><div class="wrap" id="top1"></div></section>
+ <section class="band yellow keyed"><div class="wrap" id="top1"></div></section>
  <section class="band"><div class="wrap">
    <div class="head"><h2>The 20 most popular projects this week</h2>
-   <label>Rank by <select id="rank"><option value="vol">HBAR volume</option><option value="sales">Number of sales</option><option value="grow">Volume growth</option><option value="fl">Floor change</option><option value="own">Owners</option></select></label></div>
+   <label>Rank by <select id="rank"><option value="vol">HBAR volume</option><option value="sales">Number of sales</option><option class="keyed" value="grow">Volume growth</option><option class="keyed" value="fl">Floor change</option><option value="own">Owners</option></select></label></div>
    <div id="board"></div>
-   <p class="small">SentX’s 25 highest-volume collections over seven days, cut to 20 by your chosen ranking. Volume here includes mints as well as resales. Bars at the right show daily volume for the last 14 days.</p>
+   <p class="small pubonly">SentX’s highest-volume collections over seven days, by resale volume. Best buys, sales charts and traits need a SentX key, so they only work when this page is open in Claude.</p>
+   <p class="small keyed">SentX’s 25 highest-volume collections over seven days, cut to 20 by your chosen ranking. Volume here includes mints as well as resales. Bars at the right show daily volume for the last 14 days.</p>
  </div></section>
- <section class="band pink"><div class="wrap">
+ <section class="band pink keyed"><div class="wrap">
    <div class="head"><h2>Best buys listed right now</h2><span id="scan" class="pill"></span></div>
    <div class="filters" id="dealf">
      <label>Most I’ll pay (HBAR) <input id="budget" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
      <label>Show <select id="dkind"><option value="all">All good buys</option><option value="rare">Rare pieces only</option><option value="sure">Well-traded only (30+ sales)</option></select></label></div>
    <div id="deals"></div></div></section>
- <section class="band teal"><div class="wrap how"><h2>How a best buy is picked</h2>
+ <section class="band teal keyed"><div class="wrap how"><h2>How a best buy is picked</h2>
   <div class="cols"><div><h3>1. What it’s worth</h3><p>The median of the project’s last 50 sales, at most 30 days old. If its rarest pieces have at least four recent sales, rare listings are valued at what those pieces actually fetched compared with the median, up to 3×. With no such sales, no rarity bonus is added.</p></div>
   <div><h3>2. How far below that it’s listed</h3><p>60 of 100 points. A listing 40% or more under its estimated value gets all of them.</p></div>
   <div><h3>3. How easily you could sell</h3><p>20 points for weekly sales, full marks at 30 or more. 20 points for how much of the price the highest collection offer would cover.</p></div>
@@ -42,7 +43,7 @@
 </main>
 <main id="detail" hidden></main>
 <main id="trait" hidden></main>
-<footer class="band ink"><div class="wrap">Data from <a href="https://sentx.io">SentX</a>. All prices in HBAR; sales and listings priced in other tokens are left out. Read-only: buying happens on SentX.</div></footer>
+<footer class="band ink"><div class="wrap">Data from <a href="https://sentx.io">SentX</a><span class="pubonly"> and Hedera’s public mirror node</span>. All prices in HBAR; sales and listings priced in other tokens are left out. Read-only: buying happens on SentX.</div></footer>
 <dialog id="nft" aria-label="NFT details"></dialog>
 <dialog id="guide" aria-labelledby="gt"><div class="dh" style="--t:#00e0ff"><button id="gx" class="ghost">Close</button><h2 id="gt">How to use this page</h2><ol><li>Pick a project from the coloured tiles or the list, or search for one.</li><li>Read “At a glance” for the short version.</li><li>Pick any NFT to see its traits, past sales and offers.</li></ol></div><div class="db"><h3>What the words mean</h3><dl><div><dt>HBAR</dt><dd>The currency of the Hedera network. Every price here is in HBAR.</dd></div><div><dt>Floor price</dt><dd>The cheapest NFT you can buy from a project right now.</dd></div><div><dt>Volume</dt><dd>All the HBAR spent on a project in a period of time.</dd></div><div><dt>Listed</dt><dd>Up for sale at a set price. If few are listed, there’s less to choose from.</dd></div><div><dt>Collection offer</dt><dd>Someone’s standing offer to buy any NFT from a project at that price. It’s what you could sell for right away.</dd></div><div><dt>Traits and rarity rank</dt><dd>Traits are features such as a hat or fur colour. Rank 1 has the rarest mix in its project.</dd></div><div><dt>Median</dt><dd>The middle price when sales are put in order. One huge sale barely moves it, unlike an average.</dd></div><div><dt>Q1 and Q3</dt><dd>A quarter of sales were below Q1 and a quarter were above Q3, so half were in between.</dd></div><div><dt>95% range</dt><dd>Where the true middle price probably is, given the sales so far. A wide range means there isn’t much to go on.</dd></div><div><dt>Best buy score</dt><dd>Out of 100. Higher means cheaper than recent sales and easier to resell. It isn’t a prediction.</dd></div><div><dt>Flagged sale</dt><dd>A sale with an unusual pattern, such as an NFT going straight back to its seller. It’s a reason to look closer, not proof.</dd></div></dl></div></dialog>
 <div id="tip" role="tooltip" hidden></div>

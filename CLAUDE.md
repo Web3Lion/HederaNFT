@@ -6,14 +6,14 @@ Plain HTML, CSS and JavaScript with no build step. Keep it that way unless asked
 - `site/index.html` home page markup and empty containers for the project and trait pages
 - `site/app.js` all logic, inside one block scope
 - `site/style.css` theme and layout
-- `index.html`, `.nojekyll` send GitHub Pages visitors to `site/`. Pages has no SentX connection, so it shows the saved top 20.
+- `index.html`, `.nojekyll` send GitHub Pages visitors to `site/`. There the page runs without Claude (`pub` in `app.js`): `DIRECT` reads SentX's keyless routes and Hedera's mirror node from the browser. Parts with class `keyed` need a SentX key and are hidden; `pubonly` parts replace them.
 - `dev/mock.js` made-up SentX responses; `dev/server.mjs` adds it locally only
 - `test/smoke.mjs` browser test, at two widths and with reduced motion. Run `npm test` after changes.
 - `.claude/`, `.mcp.json` Motion's skills and documentation server, added by `npx motion-ai`. Not part of the page.
 
 ## Where it runs
 The live page is a claude.ai artifact: https://claude.ai/artifact/N1gckdFTUPpg3cVK2MX1Cr
-- Data comes from `await claude.use('mcp')`, then `callTool('SentX market data', tool, args)`. This exists only inside Claude. Elsewhere it is null and the page shows `SNAP`, its saved top 20.
+- Data comes from `await claude.use('mcp')`, then `callTool('SentX market data', tool, args)`. This exists only inside Claude. Elsewhere `DIRECT` supplies what it can without a key. If that fails too, the page shows `SNAP`, its saved top 20.
 - The artifact declares these read-only tools: search_collections, get_market_summary, get_market_events, get_listings, get_nft, get_collection_history, get_trait_floors, get_collection_holders, get_offers, get_collection_facts, resolve_collection, quote_purchase.
 - Artifact pages cannot fetch other sites or load remote images. That is why there is no NFT artwork and no mirror node data.
 - To update it, republish the three files in `site/` to the same artifact. Do not create a new one or publish `dev/`.
@@ -40,5 +40,6 @@ Routes: `#home`, `#c-0-0-TOKEN`, `#t-0-0-TOKEN-TRAITHASH`. Only letters, digits 
 - Never put an API key in `site/`. Never commit one.
 - Look: near-black panels, cut corners, neon only where it carries meaning. Must work at 375px with no sideways scroll.
 
-## Possible next step: hosting it on the owner's own site
-Not started. It would replace `call()` with a small server or Supabase function that holds a SentX API key (docs: https://api.sentx.io/api-docs), and could read owners and transfers from Hedera's public mirror node. That would allow artwork and tracing of transfers that were not sales. Check the current API docs for endpoints and response shapes first.
+## Possible next steps
+- **Sales on GitHub Pages without a key.** The mirror node cannot list transactions by token. SentX resale fees go to 0.0.1223480 and Forever Mint payments to 0.0.10489694, so `/transactions?account.id=` on those lists sales; memos start with `SentX` and EVM purchases name the token and serial only in the memo. Leave out transfers with other memos (loans, swaps, moves).
+- **Listings, rarity and best buys outside Claude** need a SentX key kept off the page. `https://mcp.sentx.io/mcp` takes a free read-only `sxagent-` key and has the same tools the page already calls. Spec: https://api.sentx.io/openapi.json
