@@ -14,7 +14,7 @@ Needs Node 20 or later.
     npm install
     npm run dev
 
-Open http://localhost:5173. This uses **made-up data** (`dev/mock.js`), because the full SentX connection only exists when the page is open in Claude. `npm run snapshot` shows the page as it appears on GitHub Pages, with live rankings, floors, holders and NFT lookups that need no key.
+Open http://localhost:5173. This uses **made-up data** (`dev/mock.js`), because the full SentX connection only exists when the page is open in Claude. `npm run snapshot` shows the page as it appears on GitHub Pages, with live rankings, floors, sales, holders and NFT lookups that need no key.
 
 To run the browser test:
 

@@ -122,7 +122,7 @@ button,.btn,.card,.row{transition:scale .2s var(--boing),translate .25s var(--bo
 @media(max-width:600px){.top{gap:8px}.logo{font-size:18px}.top>button{padding-inline:11px}}
 @media(prefers-reduced-motion:reduce){.belt{overflow-x:auto}#run span[aria-hidden]{display:none}#hold{display:none}}
 /* Outside Claude there is no SentX key: .keyed parts need one, .pubonly parts replace them */
-.pub .keyed,html:not(.pub) .pubonly{display:none!important}.pub .row{grid-template-columns:34px 48px minmax(0,1.5fr) minmax(0,3fr)}.pub .row .sp,.pub .mets div:nth-child(2),.pub .mets div:nth-child(5){display:none}.pub .mets{grid-template-columns:repeat(3,minmax(0,1fr))}.pub #people .two{grid-template-columns:minmax(0,1fr)}
+.pub .keyed,html:not(.pub) .pubonly{display:none!important}.pub .row{grid-template-columns:34px 48px minmax(0,1.5fr) minmax(0,3fr)}.pub .row .sp,.pub .mets div:nth-child(2),.pub .mets div:nth-child(5){display:none}.pub .mets{grid-template-columns:repeat(3,minmax(0,1fr))}.pub #gbody{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.pub #sbody td[data-l="Rarity rank"],.pub #sbody th:nth-child(4){display:none}.pub #people .two{grid-template-columns:minmax(0,1fr)}
 @media(max-width:1000px){.pub .row{grid-template-columns:28px 48px minmax(0,1fr)}}
 #read{display:none}
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){#read{display:block;position:fixed;inset:0 0 auto;height:3px;z-index:7;background:var(--cy);transform-origin:left;animation:read linear both;animation-timeline:scroll(root)}@keyframes read{from{transform:scaleX(0)}}}}
