@@ -6,6 +6,7 @@ Plain HTML, CSS and JavaScript with no build step. Keep it that way unless asked
 - `site/index.html` home page markup and empty containers for the project and trait pages
 - `site/app.js` all logic, inside one block scope
 - `site/style.css` theme and layout
+- `index.html`, `.nojekyll` send GitHub Pages visitors to `site/`. Pages has no SentX connection, so it shows the saved top 20.
 - `dev/mock.js` made-up SentX responses; `dev/server.mjs` adds it locally only
 - `test/smoke.mjs` browser test, at two widths and with reduced motion. Run `npm test` after changes.
 - `.claude/`, `.mcp.json` Motion's skills and documentation server, added by `npx motion-ai`. Not part of the page.
